@@ -12,7 +12,10 @@ test('GET products', async ({request}) => {
     const body = await response.json();
 
    //check one product field - name
-   expect(body.data[0].name).toBeTruthy;
+   expect(body.data[0].name).toBeTruthy();
+
+   //check that products were returned
+   expect(body.data.length).toBeGreaterThan(0);
 
 
 });
