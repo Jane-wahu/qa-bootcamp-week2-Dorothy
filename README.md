@@ -1,13 +1,13 @@
-# QA Bootcamp Week 2 Starter
+# QA Bootcamp Week 2 
 
-This is the starting point for Week 2 of the QA bootcamp. During the week you will use it to practise:
+This repository contains my Week 2 QA bootcamp exercises and practice work. During the week, I practised:
 
 - TypeScript
 - Playwright (UI testing)
 - Postman (API testing)
 - The Toolshop REST API
+- Cucumber (BDD testing)
 
-There are no tests in this repo. You will write them during the week.
 
 ## Prerequisites
 
@@ -24,8 +24,8 @@ Run these steps in order from a terminal.
 1. Clone the repo and open the folder:
 
    ```bash
-   git clone <repo-url>
-   cd qa-bootcamp-week2-starter
+   git clone https://github.com/Kisormoi/qa-bootcamp-week2-Dorothy.git
+cd qa-bootcamp-week2-Dorothy
    ```
 
 2. Install the dependencies:
@@ -60,15 +60,18 @@ Run these steps in order from a terminal.
 
 ## Folders
 
-| Folder     | What it is for |
-|------------|----------------|
-| `tests/`   | Your Playwright tests. It is empty for now; you will add tests during the week. |
-| `scripts/` | Helper scripts. `check.ts` checks your setup and is run by `npm run check`. |
+| Folder         | What it is for |
+|----------------|----------------|
+| `tests/`       |Your Playwright tests. It is empty for now; you will add tests during the week. |
+| `scripts/`     | Helper scripts. `check.ts` checks your setup and is run by `npm run check`. |
+|`features/ `    |Cucumber feature files and step definitions for BDD scenarios.|
+|`src/ts-basics/`|TypeScript practice exercises.|
 
 ## Scripts
 
 - `npm run check`: checks your `.env` and that you can reach the Toolshop API.
 - `npm test`: runs the Playwright tests in `tests/`.
+- `npm run test:cucumber: Runs the Cucumber scenarios.`
 
 ## TypeScript Practice
 
@@ -104,3 +107,9 @@ The `src/profile-validator.ts` file defines a UserProfile type and a function th
 ## Running test
 
 npx playwright test tests/drill
+
+## Cucumber Practice
+
+- Completed the optional Cucumber scenario to add Pliers to the shopping cart on the Practice Software Testing Toolshop application.
+
+- Used Gherkin steps, Playwright browser automation, and API response assertions to verify that the product was successfully added.

@@ -1,9 +1,8 @@
   
-   Feature: Shopping cart
-  
-    Scenario: Add a product to the shopping cart
-    Given the shopper is on the Toolshop homepage
-    And a product is available in stock
-    When the shopper adds the product to the shopping cart
-    Then the product should appear in the shopping cart
-    And the cart should show the correct product quantity
+Feature: Shopping cart
+
+  Scenario: Add Pliers to the cart
+    Given I am on the Toolshop homepage
+    When I select the Pliers product
+    And I add the product to the cart
+    Then the cart should contain Pliers
