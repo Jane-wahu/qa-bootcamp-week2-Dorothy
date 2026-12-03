@@ -9,20 +9,27 @@ test('Product details page shows the clicked product name and price', async ({ p
 
     await page.goto('https://practicesoftwaretesting.com/');
 
-    // wait for the product list and its prices to load
+    // Wait for the product list and prices to load
     await expect(sortPage.productNames.first()).toBeVisible();
     await expect(sortPage.productPrices.first()).toBeVisible();
 
-    // remember the name and price of the first product
-    // the details page shows the price without the $ sign, so remove it here
+    // Remember the first product's name and price
     const expectedName = (await sortPage.productNames.first().innerText()).trim();
-    const expectedPrice = (await sortPage.productPrices.first().innerText()).replace('$', '').trim();
 
-    // open the product
+    const priceText = await sortPage.productPrices.first().innerText();
+    const normalizedPrice = priceText.replace(/[$,]/g, '').trim();
+    const expectedPrice = Number(normalizedPrice);
+
+    expect(normalizedPrice).not.toBe('');
+    expect(Number.isFinite(expectedPrice)).toBe(true);
+
+    // Open the product
     await sortPage.productNames.first().click();
 
-    // check the details page
+    // Verify the product details
     await expect(page).toHaveURL(/\/product\//);
     await expect(detailsPage.productName).toHaveText(expectedName);
-    await expect(detailsPage.productPrice).toHaveText(expectedPrice);
+
+    // Compare prices as numbers
+    await expect.poll(() => detailsPage.getPrice()).toBe(expectedPrice);
 });
